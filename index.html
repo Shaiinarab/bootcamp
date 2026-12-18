@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootcamps - Source of Truth</title>
+  <script src="https://unpkg.com/htmx.org@4.0.2"></script>
+  <link rel="stylesheet" href="/dist/bootcamp.css">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #b58900;
+      --background: #002b36;
+      --foreground: #839496;
+    }
+    body {
+      font-family: "Source Code Pro", monospace;
+      background: var(--background);
+      color: var(--foreground);
+      margin: 0;
+      padding: 2rem;
+    }
+    .bootcamp-list {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .bootcamp-card {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      margin-top: 0.5rem;
+    }
+    .bootcamp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .bootcamp-item {
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .bootcamp-item:hover {
+      transform: translateY(-2px);
+    }
+    .bootcamp-item a {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      background: rgba(255,255,255,0.2);
+      color: inherit;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+    h1 { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="bootcamp-list">
+    <h1>Bootcamps</h1>
+    <p>Dedicated pages for each bootcamp running on the system. Each bootcamp has its own theme.</p>
+    
+    <div class="bootcamp-grid">
+      <div class="bootcamp-item" style="background: #002b36; color: #839496; border: 2px solid #b58900;">
+        <h2>Bootcamp 1</h2>
+        <p>Solarized Dark Theme</p>
+        <p>Status: Active</p>
+        <a href="/bootcamp-1/">View Bootcamp</a>
+      </div>
+      
+      <div class="bootcamp-item" style="background: #2e3440; color: #d8dee9; border: 2px solid #88c0d0;">
+        <h2>Bootcamp 2</h2>
+        <p>Nord Theme</p>
+        <p>Status: Active</p>
+        <a href="/bootcamp-2/">View Bootcamp</a>
+      </div>
+      
+      <div class="bootcamp-item" style="background: #282a36; color: #f8f8f2; border: 2px solid #ff79c6;">
+        <h2>Bootcamp 3</h2>
+        <p>Dracula Theme</p>
+        <p>Status: Active</p>
+        <a href="/bootcamp-3/">View Bootcamp</a>
+      </div>
+    </div>
+    
+    <hr style="margin: 2rem 0; border-color: #444;">
+    
+    <div id="bootcamp-list" hx-get="/bootcamps.json" hx-trigger="load" hx-target="#bootcamp-list" hx-swap="innerHTML">
+      Loading bootcamps...
+    </div>
+  </div>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('Bootcamp app initialized with htmx 4.0.2');
+    });
+  </script>
+</body>
+</html>

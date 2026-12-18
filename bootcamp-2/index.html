@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootcamp 2 - Nord</title>
+  <script src="https://unpkg.com/htmx.org@4.0.2"></script>
+  <link rel="stylesheet" href="/dist/bootcamp.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #88c0d0;
+      --background: #2e3440;
+      --foreground: #d8dee9;
+    }
+    body {
+      font-family: "Fira Code", monospace;
+      background: var(--background);
+      color: var(--foreground);
+      margin: 0;
+      padding: 2rem;
+    }
+    .bootcamp-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .bootcard {
+      background: #3b4252;
+      border: 1px solid #4c566a;
+      border-radius: 4px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    .theme-info {
+      padding: 1rem;
+      border-radius: 4px;
+      margin: 1rem 0;
+      background: #3b4252;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: var(--primary);
+      color: #2e3440;
+      text-decoration: none;
+      border-radius: 4px;
+      margin-top: 0.5rem;
+      font-weight: bold;
+    }
+    h1 { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="bootcamp-container">
+    <h1>Bootcamp 2 - Nord</h1>
+    
+    <div class="theme-info">
+      <h2>Theme: Nord</h2>
+      <p>Primary: <span style="color: var(--primary);">#88c0d0</span></p>
+      <p>Background: <span style="color: var(--background);">#2e3440</span></p>
+      <p>Foreground: <span style="color: var(--foreground);">#d8dee9</span></p>
+    </div>
+    
+    <div class="bootcard">
+      <h3>About This Bootcamp</h3>
+      <p>This bootcamp runs on the Nord theme, an arctic-inspired color palette designed for comfortable viewing.</p>
+      <p>Created by Arctic Ice Studio, Nord provides a calm and clean aesthetic.</p>
+      <ul>
+        <li>Frost (primary): #88c0d0</li>
+        <li>Polar Night (background): #2e3440</li>
+        <li>Snow Storm (foreground): #d8dee9</li>
+      </ul>
+    </div>
+    
+    <a href="/bootcamp-2/" class="btn">View Bootcamp Details</a>
+    
+    <hr>
+    
+    <div hx-get="/bootcamps.json" hx-trigger="load" hx-target="#bootcard-list" hx-swap="innerHTML" style="display: none;">
+      Loading bootcamps...
+    </div>
+    
+    <div id="bootcard-list">
+      <!-- Bootcamps will be loaded here via htmx -->
+    </div>
+  </div>
+</body>
+</html>

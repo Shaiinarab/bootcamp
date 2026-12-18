@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootcamp 3 - Dracula</title>
+  <script src="https://unpkg.com/htmx.org@4.0.2"></script>
+  <link rel="stylesheet" href="/dist/bootcamp.css">
+  <link href="https://fonts.googleapis.com/css2?family=MesloLGS+NF:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff79c6;
+      --background: #282a36;
+      --foreground: #f8f8f2;
+    }
+    body {
+      font-family: "MesloLGS NF", monospace;
+      background: var(--background);
+      color: var(--foreground);
+      margin: 0;
+      padding: 2rem;
+    }
+    .bootcamp-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .bootcard {
+      background: #44475a;
+      border: 1px solid #6272a4;
+      border-radius: 4px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    .theme-info {
+      padding: 1rem;
+      border-radius: 4px;
+      margin: 1rem 0;
+      background: #44475a;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: var(--primary);
+      color: #282a36;
+      text-decoration: none;
+      border-radius: 4px;
+      margin-top: 0.5rem;
+      font-weight: bold;
+    }
+    h1 { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="bootcamp-container">
+    <h1>Bootcamp 3 - Dracula</h1>
+    
+    <div class="theme-info">
+      <h2>Theme: Dracula</h2>
+      <p>Primary: <span style="color: var(--primary);">#ff79c6</span></p>
+      <p>Background: <span style="color: var(--background);">#282a36</span></p>
+      <p>Foreground: <span style="color: var(--foreground);">#f8f8f2</span></p>
+    </div>
+    
+    <div class="bootcard">
+      <h3>About This Bootcamp</h3>
+      <p>This bootcamp runs on the Dracula theme, a dark theme with vivid colors for enhanced code readability.</p>
+      <p>Dracula is a popular dark theme designed to be easy on the eyes while maintaining high contrast.</p>
+      <ul>
+        <li>Pink (primary): #ff79c6</li>
+        <li>Background: #282a36</li>
+        <li>Foreground: #f8f8f2</li>
+      </ul>
+    </div>
+    
+    <a href="/bootcamp-3/" class="btn">View Bootcamp Details</a>
+    
+    <hr>
+    
+    <div hx-get="/bootcamps.json" hx-trigger="load" hx-target="#bootcard-list" hx-swap="innerHTML" style="display: none;">
+      Loading bootcamps...
+    </div>
+    
+    <div id="bootcard-list">
+      <!-- Bootcamps will be loaded here via htmx -->
+    </div>
+  </div>
+</body>
+</html>

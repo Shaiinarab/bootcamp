@@ -1,0 +1,19 @@
+{
+  "name": "bootcamp",
+  "version": "1.0.0",
+  "description": "Bootcamp pages with htmx, TypeScript, and Go",
+  "scripts": {
+    "build:ts": "tsc",
+    "build:go": "go build -o dist/bootcamp src/go/main.go",
+    "build": "npm run build:ts && npm run build:go",
+    "dev": "npm run build:ts && go run src/go/main.go",
+    "test": "npm run build && echo 'Build successful'"
+  },
+  "dependencies": {
+    "htmx.org": "^4.0.2"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}

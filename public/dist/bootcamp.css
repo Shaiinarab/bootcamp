@@ -1,0 +1,139 @@
+/* Bootcamp CSS - Theme variables and base styles */
+
+:root {
+  /* Default Solarized Dark theme */
+  --primary: #b58900;
+  --background: #002b36;
+  --foreground: #839496;
+  --border: #586e75;
+  --card-bg: #073642;
+}
+
+/* Solarized Dark theme */
+.theme-solarized-dark {
+  --primary: #b58900;
+  --background: #002b36;
+  --foreground: #839496;
+  --border: #586e75;
+  --card-bg: #073642;
+}
+
+/* Nord theme */
+.theme-nord {
+  --primary: #88c0d0;
+  --background: #2e3440;
+  --foreground: #d8dee9;
+  --border: #4c566a;
+  --card-bg: #3b4252;
+}
+
+/* Dracula theme */
+.theme-dracula {
+  --primary: #ff79c6;
+  --background: #282a36;
+  --foreground: #f8f8f2;
+  --border: #6272a4;
+  --card-bg: #44475a;
+}
+
+/* Base styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Source Code Pro", monospace;
+  background: var(--background);
+  color: var(--foreground);
+  margin: 0;
+  padding: 2rem;
+  transition: background 0.3s, color 0.3s;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.bootcamp-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.bootcamp-card h3 {
+  margin-top: 0;
+  color: var(--primary);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: var(--primary);
+  color: var(--background);
+  text-decoration: none;
+  border-radius: 4px;
+  margin-top: 0.5rem;
+  font-weight: bold;
+  transition: opacity 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.theme-info {
+  padding: 1rem;
+  border-radius: 4px;
+  margin: 1rem 0;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+.theme-info h2 {
+  margin-top: 0;
+  color: var(--primary);
+}
+
+.color-swatch {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  margin-right: 8px;
+  vertical-align: middle;
+  border: 1px solid var(--border);
+}
+
+ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+ul li {
+  padding: 0.25rem 0;
+}
+
+ul li::before {
+  content: "→ ";
+  color: var(--primary);
+}
+
+/* htmx loading indicator */
+.htmx-request .htmx-indicator {
+  display: inline;
+}
+
+.htmx-indicator {
+  display: none;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  body {
+    padding: 1rem;
+  }
+}

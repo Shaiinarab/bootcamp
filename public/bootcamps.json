@@ -1,0 +1,27 @@
+{
+  "bootcamps": [
+    {
+      "id": "bootcamp-1",
+      "name": "Bootcamp 1",
+      "theme": "solarized-dark",
+      "status": "active",
+      "week": "current"
+    },
+    {
+      "id": "bootcamp-2",
+      "name": "Bootcamp 2",
+      "theme": "nord",
+      "status": "active",
+      "week": "current"
+    },
+    {
+      "id": "bootcamp-3",
+      "name": "Bootcamp 3",
+      "theme": "dracula",
+      "status": "active",
+      "week": "current"
+    }
+  ],
+  "lastUpdated": "",
+  "source": "freebuff last run integration"
+}

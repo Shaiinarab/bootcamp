@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootcamp 1 - Solarized Dark</title>
+  <script src="https://unpkg.com/htmx.org@4.0.2"></script>
+  <link rel="stylesheet" href="/dist/bootcamp.css">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #b58900;
+      --background: #002b36;
+      --foreground: #839496;
+    }
+    body {
+      font-family: "Source Code Pro", monospace;
+      background: var(--background);
+      color: var(--foreground);
+      margin: 0;
+      padding: 2rem;
+    }
+    .bootcamp-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .bootcard {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .theme-info {
+      padding: 1rem;
+      border-radius: 4px;
+      margin: 1rem 0;
+      font-family: "Source Code Pro", monospace;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      margin-top: 0.5rem;
+    }
+    h1 { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="bootcamp-container">
+    <h1>Bootcamp 1 - Solarized Dark</h1>
+    
+    <div class="theme-info" style="background: var(--background); color: var(--foreground);">
+      <h2>Theme: Solarized Dark</h2>
+      <p>Primary: <span style="color: var(--primary);">#b58900</span></p>
+      <p>Background: <span style="color: var(--background);">#002b36</span></p>
+      <p>Foreground: <span style="color: var(--foreground);">#839496</span></p>
+    </div>
+    
+    <div class="bootcard">
+      <h3>About This Bootcamp</h3>
+      <p>This bootcamp runs on the Solarized Dark theme, designed for optimal readability with high contrast.</p>
+      <p>Color palette based on the classic Solarized theme by Ethan Schoonover.</p>
+      <ul>
+        <li>Base0 (primary): #b58900</li>
+        <li>Base00 (background): #002b36</li>
+        <li>Base02 (foreground): #839496</li>
+      </ul>
+    </div>
+    
+    <a href="/bootcamp-1/" class="btn">View Bootcamp Details</a>
+    
+    <hr>
+    
+    <div hx-get="/bootcamps.json" hx-trigger="load" hx-target="#bootcard-list" hx-swap="innerHTML" style="display: none;">
+      Loading bootcamps...
+    </div>
+    
+    <div id="bootcard-list">
+      <!-- Bootcamps will be loaded here via htmx -->
+    </div>
+  </div>
+</body>
+</html>
